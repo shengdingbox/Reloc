@@ -15,14 +15,15 @@ jobs:
   build:
     name: build (${{ matrix.runner }})
     # GitHub-hosted macOS runner 近期经常排队失败（"not acquired by Runner of type hosted" /
-    # "capacity constraints"）：macos-15 是 arm64 池，macos-15-intel 是 Intel 池，
-    # 两个池子同时试（fail-fast: false），谁先拿到 runner 谁先出包。
-    # 两个 job 都成功会各出一个同名 artifact；只要有一个成功就能下载。
+    # "capacity constraints"）：2026-12-24 实测 macos-15-intel 与 macos-15 在 06:17Z 两个都被
+    # 取消，而同期 macos-26 池子正常出 runner（Homebrew CI 04:05-04:17Z 的 4 个 macos-26 job
+    # 全部 success）。所以三个池子同时试（fail-fast: false），谁先拿到 runner 谁先出包。
+    # 每个 job 各出一个 artifact（名字带 runner）；只要有一个成功就能下载。
     # Intel/arm64 宿主机不影响产物：Mach-O 架构由 -sdk iphoneos 决定（arm64）。
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15-intel, macos-15]
+        runner: [macos-26, macos-15-intel, macos-15]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     steps:
