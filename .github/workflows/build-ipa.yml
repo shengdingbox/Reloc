@@ -13,10 +13,17 @@ concurrency:
 
 jobs:
   build:
-    # macos-15 是 arm64 hosted runner，2026-12-24 那次排队 20+ 分钟后被 GitHub 取消
-    # （"not acquired by Runner ... capacity constraints, macOS arm64"），改用 Intel 镜像。
-    # 交错构建与打包产物与宿主机架构无关（目标架构由 -sdk iphoneos 决定）。
-    runs-on: macos-15-intel
+    name: build (${{ matrix.runner }})
+    # GitHub-hosted macOS runner 近期经常排队失败（"not acquired by Runner of type hosted" /
+    # "capacity constraints"）：macos-15 是 arm64 池，macos-15-intel 是 Intel 池，
+    # 两个池子同时试（fail-fast: false），谁先拿到 runner 谁先出包。
+    # 两个 job 都成功会各出一个同名 artifact；只要有一个成功就能下载。
+    # Intel/arm64 宿主机不影响产物：Mach-O 架构由 -sdk iphoneos 决定（arm64）。
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     steps:
       - name: Checkout
@@ -81,7 +88,7 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Reloc-unsigned-ipa
+          name: Reloc-unsigned-ipa-${{ matrix.runner }}
           path: build/Reloc-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
