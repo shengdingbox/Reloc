@@ -481,3 +481,5 @@
 "activation.error.no_data" = "서버가 라이선스 정보를 반환하지 않았습니다";
 "activation.footer" = "카드키는 공용이며 사용 시 이 기기에 바인딩됩니다. 남은 시간 조회는 읽기 전용이며 언제든 새로고침할 수 있습니다.";
 "intent.error.activation_required" = "Reloc에서 카드키를 활성화한 뒤 위치 주입을 시작하세요.";
+"activation.machine_code" = "기기 머신 코드";
+"activation.machine_code.footer" = "라이선스는 이 머신 코드에 바인딩됩니다. 카드키를 이미 사용했는데 미활성화로 표시되면 이 코드를 고객 지원에 보내 주세요.";

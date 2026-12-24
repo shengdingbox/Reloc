@@ -481,3 +481,5 @@
 "activation.error.no_data" = "サーバーがライセンス情報を返しませんでした";
 "activation.footer" = "カードキーは共通で、引き換えるとこのデバイスに紐付けられます。残り時間の照会は読み取り専用で、いつでも更新できます。";
 "intent.error.activation_required" = "Reloc でカードキーを認証してから位置情報の開始を行ってください。";
+"activation.machine_code" = "デバイスマシンコード";
+"activation.machine_code.footer" = "ライセンスはこのマシンコードに紐付けられます。カードキーを引き換え済みなのに未認証と表示される場合は、このコードをサポートまでお送りください。";

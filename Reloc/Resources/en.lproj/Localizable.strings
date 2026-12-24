@@ -481,3 +481,5 @@
 "activation.error.no_data" = "The server returned no license information";
 "activation.footer" = "One card key works on any device and binds to this device once redeemed. Remaining validity is read-only and can be refreshed anytime.";
 "intent.error.activation_required" = "Activate a card key in Reloc before starting location injection.";
+"activation.machine_code" = "Device machine code";
+"activation.machine_code.footer" = "Licenses bind to this machine code. If you already redeemed a card key but the app shows not activated, send this code to support.";

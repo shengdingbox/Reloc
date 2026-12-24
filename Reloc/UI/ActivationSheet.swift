@@ -110,6 +110,20 @@ struct ActivationSheet: View {
                 } footer: {
                     Text(L10n.tr("activation.footer"))
                 }
+
+                Section {
+                    HStack {
+                        Text(L10n.tr("activation.machine_code"))
+                        Spacer()
+                        Text(RelocDeviceIdentity.machineCode)
+                            .font(.system(.footnote, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
+                } footer: {
+                    Text(L10n.tr("activation.machine_code.footer"))
+                }
             }
             .navigationTitle(L10n.tr("activation.title"))
             .navigationBarTitleDisplayMode(.inline)

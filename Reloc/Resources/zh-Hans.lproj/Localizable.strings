@@ -481,3 +481,5 @@
 "activation.error.no_data" = "服务器没有返回授权信息";
 "activation.footer" = "卡密为通用卡，兑换后绑定本机；有效期查询为只读操作，可随时刷新。";
 "intent.error.activation_required" = "请先在 Reloc 中激活卡密后再开启定位。";
+"activation.machine_code" = "设备机器码";
+"activation.machine_code.footer" = "授权按此机器码绑定。如果已经兑换过卡密但显示未激活，请把这段机器码发给客服核对。";

@@ -3270,9 +3270,15 @@ public final class RelocViewModel: ObservableObject {
             cardKey: card,
             machineCode: RelocDeviceIdentity.machineCode
         )
-        if case let .success(status, _, normalizedCard) = outcome {
+        if case let .success(status, days, normalizedCard) = outcome {
             activationStore.save(status, cardKey: normalizedCard)
             activationStatus = activationStore.load()
+            logActivationEvent("activation_redeem", payload: [
+                "machineCode": RelocDeviceIdentity.machineCode,
+                "days": days,
+                "remainText": status.remainText,
+                "permanent": status.permanent,
+            ])
         }
         return outcome
     }
@@ -3285,6 +3291,25 @@ public final class RelocViewModel: ObservableObject {
             activationStore.markExpired(remainText: fresh.remainText)
         }
         activationStatus = activationStore.load()
+        logActivationEvent("activation_remain", payload: [
+            "machineCode": RelocDeviceIdentity.machineCode,
+            "activated": fresh.activated,
+            "permanent": fresh.permanent,
+            "remainText": fresh.remainText,
+        ])
+    }
+
+    /// Appends an activation diagnostic line to the in-app protocol log (`实测与日志`), so a
+    /// machine-code / activation-state mismatch can be checked on-device.
+    private func logActivationEvent(_ name: String, payload: [String: Any]) {
+        let detail: String
+        if let data = try? JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]),
+           let text = String(data: data, encoding: .utf8) {
+            detail = text
+        } else {
+            detail = name
+        }
+        appendEvent(ProtocolEvent(name: name, detail: detail))
     }
 
     // MARK: - Shortcuts (App Intents) & URL Scheme Helpers

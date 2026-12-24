@@ -68,11 +68,26 @@ public enum RelocDeviceIdentity {
     /// Machine code sent to the card-key API. Same value as `deviceKey`.
     public static var machineCode: String { deviceKey }
 
+    private static let seedDefaultsKey = "reloc.device.seed"
+
+    /// Seed for `deviceKey` / `machineCode`.
+    ///
+    /// Preferred copy lives in the Keychain (survives reinstall when the app is signed with
+    /// the same team + bundle id). A UserDefaults copy is kept as a fallback so that a
+    /// Keychain miss (re-signed sideload build, locked device, missing entitlement) can
+    /// never silently rotate the machine code between launches — that would orphan a
+    /// redeem-bound license (`remain` would come back "not activated" and clear the cache).
     private static var deviceSeed: String {
         if let stored = keychainString(service: keychainService, account: keychainAccount), !stored.isEmpty {
             return stored
         }
+        if let fallback = UserDefaults.standard.string(forKey: seedDefaultsKey), !fallback.isEmpty {
+            // Keychain missed — try to re-promote the UserDefaults copy, but keep using it.
+            saveKeychainString(fallback, service: keychainService, account: keychainAccount)
+            return fallback
+        }
         let generated = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
+        UserDefaults.standard.set(generated, forKey: seedDefaultsKey)
         saveKeychainString(generated, service: keychainService, account: keychainAccount)
         return generated
     }
