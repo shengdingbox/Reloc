@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		936DF8FEAE3C9C1A087A7958 /* RelocFloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D11FBB8698A05027C070C8 /* RelocFloatingTabBar.swift */; };
 		2FD7DB24E0E6076229AAFF91 /* RelocActivation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C073A2F0C373C82CB8E1E9FD /* RelocActivation.swift */; };
 		DAE12F925ACFF2E4B3882A03 /* RelocDeviceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917D88CBB14FB5FA180ABC5F /* RelocDeviceEvent.swift */; };
 		27ECCF95FBD82C35A545E5FD /* ActivationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */; };
@@ -54,6 +55,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		20D11FBB8698A05027C070C8 /* RelocFloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocFloatingTabBar.swift; sourceTree = "<group>"; };
 		C073A2F0C373C82CB8E1E9FD /* RelocActivation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocActivation.swift; sourceTree = "<group>"; };
 		917D88CBB14FB5FA180ABC5F /* RelocDeviceEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocDeviceEvent.swift; sourceTree = "<group>"; };
 		F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationSheet.swift; sourceTree = "<group>"; };
@@ -234,6 +236,7 @@
 			children = (
 				2A191E0A1CB99B89E0F45C92 /* AntiSnapbackRulesSheet.swift */,
 				F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */,
+				20D11FBB8698A05027C070C8 /* RelocFloatingTabBar.swift */,
 				F94F5AC44A491F85A40468C5 /* ConfigurationView.swift */,
 				D122F222310A61F5AA7425AF /* DocumentPickerSheet.swift */,
 				9A127E74D3DE16C5DD0FD4BF /* FavoriteEditorSheet.swift */,
@@ -363,6 +366,7 @@
 				2FD7DB24E0E6076229AAFF91 /* RelocActivation.swift in Sources */,
 				DAE12F925ACFF2E4B3882A03 /* RelocDeviceEvent.swift in Sources */,
 				27ECCF95FBD82C35A545E5FD /* ActivationSheet.swift in Sources */,
+				936DF8FEAE3C9C1A087A7958 /* RelocFloatingTabBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

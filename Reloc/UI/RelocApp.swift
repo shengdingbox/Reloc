@@ -53,6 +53,14 @@ struct ContentView: View {
                 }
                 .tag(2)
         }
+        // System tab bars are hidden on each tab root; the floating capsule bar is inset at
+        // the bottom so every tab's content keeps its safe area above it.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            RelocFloatingTabBar(selection: $viewModel.selectedTab)
+                .frame(maxWidth: 520)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 6)
+        }
         .onAppear {
             viewModel.processPendingInboxFiles()
         }

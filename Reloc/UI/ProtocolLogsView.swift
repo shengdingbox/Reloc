@@ -170,6 +170,7 @@ struct ProtocolLogsView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle(L10n.tr("logs.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .tabBar)
             .searchable(text: $filterText, prompt: L10n.tr("logs.search.prompt"))
             .toolbar {
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
