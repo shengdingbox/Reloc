@@ -1,0 +1,89 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-ipa.yml'
+      - 'Reloc/**'
+      - 'Reloc.xcodeproj/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject MFi-v3 credentials from repository secrets
+        env:
+          MFI_CERT_P7B_B64: ${{ secrets.MFI_CERT_P7B_B64 }}
+          MFI_IDENTITY_PK8_B64: ${{ secrets.MFI_IDENTITY_PK8_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MFI_CERT_P7B_B64:-}" ] || [ -z "${MFI_IDENTITY_PK8_B64:-}" ]; then
+            echo "::error::缺少仓库 Secret MFI_CERT_P7B_B64 / MFI_IDENTITY_PK8_B64。请在 Settings → Secrets and variables → Actions 添加（值为 base64 单行文本），否则打出来的 IPA 无法进行 MFi-v3 鉴权。"
+            exit 1
+          fi
+          mkdir -p Reloc/Resources/MFi
+          python3 -c 'import base64,sys; open(sys.argv[2],"wb").write(base64.b64decode("".join(sys.argv[1].split())))' "$MFI_CERT_P7B_B64" Reloc/Resources/MFi/certificate.p7b
+          python3 -c 'import base64,sys; open(sys.argv[2],"wb").write(base64.b64decode("".join(sys.argv[1].split())))' "$MFI_IDENTITY_PK8_B64" Reloc/Resources/MFi/identity.pk8
+          ls -l Reloc/Resources/MFi
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          sw_vers
+
+      - name: Build (Release, unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Reloc.xcodeproj \
+            -target Reloc \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Verify bundle contents
+        run: |
+          set -euo pipefail
+          APP="build/Release/Reloc.app"
+          test -d "$APP"
+          test -f "$APP/MFi/certificate.p7b"
+          test -f "$APP/MFi/identity.pk8"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist"
+          du -sh "$APP"
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          rm -rf build/Payload build/Reloc-unsigned.ipa
+          mkdir -p build/Payload
+          cp -R build/Release/Reloc.app build/Payload/Reloc.app
+          cd build
+          zip -qry Reloc-unsigned.ipa Payload
+          ls -lh Reloc-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloc-unsigned-ipa
+          path: build/Reloc-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
