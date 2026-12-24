@@ -71,5 +71,8 @@ struct ContentView: View {
         } message: {
             Text(viewModel.alertMessage ?? "")
         }
+        .sheet(isPresented: $viewModel.isActivationSheetPresented) {
+            ActivationSheet(viewModel: viewModel)
+        }
     }
 }

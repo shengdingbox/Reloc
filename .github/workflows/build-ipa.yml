@@ -1,13 +1,8 @@
 name: Build unsigned IPA
 
 on:
+  # 仅手动触发（Actions → Build unsigned IPA → Run workflow），不再随 push 自动构建。
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/build-ipa.yml'
-      - 'Reloc/**'
-      - 'Reloc.xcodeproj/**'
 
 permissions:
   contents: read

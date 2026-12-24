@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2FD7DB24E0E6076229AAFF91 /* RelocActivation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C073A2F0C373C82CB8E1E9FD /* RelocActivation.swift */; };
+		DAE12F925ACFF2E4B3882A03 /* RelocDeviceEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917D88CBB14FB5FA180ABC5F /* RelocDeviceEvent.swift */; };
+		27ECCF95FBD82C35A545E5FD /* ActivationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */; };
 		009471309CEF715784DBF635 /* RLMFiSigner.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CC9A62B9DE4E6EB870CDCD3 /* RLMFiSigner.m */; };
 		07874DF23AB1FE87C5FFEEB1 /* RLStreamSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 798BAA61FAEB07BAF0FDB485 /* RLStreamSocket.m */; };
 		07E8FAD6ADA9A6DD44563978 /* TrajectoryEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2D7243634E88260F1DAE4 /* TrajectoryEngine.swift */; };
@@ -51,6 +54,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C073A2F0C373C82CB8E1E9FD /* RelocActivation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocActivation.swift; sourceTree = "<group>"; };
+		917D88CBB14FB5FA180ABC5F /* RelocDeviceEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocDeviceEvent.swift; sourceTree = "<group>"; };
+		F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationSheet.swift; sourceTree = "<group>"; };
 		0039FDF8415F28A276A9FC30 /* RelocTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocTheme.swift; sourceTree = "<group>"; };
 		035CC2FE72BB452213491B08 /* LocationRefreshPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationRefreshPresenter.swift; sourceTree = "<group>"; };
 		055A908CEAA0E3864FAA5C36 /* Reloc.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Reloc.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -162,6 +168,8 @@
 				EBC58D78B09A24F60B5BDA90 /* NominatimSearchClient.swift */,
 				D74BA4BF4D70E11992C5D7B4 /* RelocAppIntents.swift */,
 				D91B6530ED10700ADF3B10F5 /* RelocViewModel.swift */,
+				C073A2F0C373C82CB8E1E9FD /* RelocActivation.swift */,
+				917D88CBB14FB5FA180ABC5F /* RelocDeviceEvent.swift */,
 				9AC2D7243634E88260F1DAE4 /* TrajectoryEngine.swift */,
 			);
 			path = Swift;
@@ -225,6 +233,7 @@
 			isa = PBXGroup;
 			children = (
 				2A191E0A1CB99B89E0F45C92 /* AntiSnapbackRulesSheet.swift */,
+				F2D68B60E9B88AB0DF89BF4E /* ActivationSheet.swift */,
 				F94F5AC44A491F85A40468C5 /* ConfigurationView.swift */,
 				D122F222310A61F5AA7425AF /* DocumentPickerSheet.swift */,
 				9A127E74D3DE16C5DD0FD4BF /* FavoriteEditorSheet.swift */,
@@ -351,6 +360,9 @@
 				0F56C155BC682C7AEDE21302 /* RelocViewModel.swift in Sources */,
 				07E8FAD6ADA9A6DD44563978 /* TrajectoryEngine.swift in Sources */,
 				D90B08DE6CBDAB0F522476F8 /* WebMercatorMapView.swift in Sources */,
+				2FD7DB24E0E6076229AAFF91 /* RelocActivation.swift in Sources */,
+				DAE12F925ACFF2E4B3882A03 /* RelocDeviceEvent.swift in Sources */,
+				27ECCF95FBD82C35A545E5FD /* ActivationSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

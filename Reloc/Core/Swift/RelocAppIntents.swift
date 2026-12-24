@@ -9,6 +9,7 @@ private let systemLocationServicesPrefsURL = URL(string: "prefs:root=Privacy&pat
 
 public enum RelocIntentError: Swift.Error, CustomLocalizedStringResourceConvertible {
     case mfiUnavailable
+    case activationRequired
     case locationPermissionDenied
     case invalidCoordinate
     case routeNotFound
@@ -18,6 +19,8 @@ public enum RelocIntentError: Swift.Error, CustomLocalizedStringResourceConverti
         switch self {
         case .mfiUnavailable:
             return "error.mfi_unavailable"
+        case .activationRequired:
+            return "intent.error.activation_required"
         case .locationPermissionDenied:
             return "intent.error.permission_denied"
         case .invalidCoordinate:
@@ -218,6 +221,9 @@ public struct StartFavoriteLocationIntent: AppIntent {
         guard vm.isMFiSignerReady else {
             throw RelocIntentError.mfiUnavailable
         }
+        guard vm.isActivated else {
+            throw RelocIntentError.activationRequired
+        }
         let auth = vm.locationAuthorizationStatus
         if auth == .denied || auth == .restricted {
             throw RelocIntentError.locationPermissionDenied
@@ -295,6 +301,9 @@ public struct StartSavedRouteIntent: AppIntent {
         let vm = RelocViewModel.shared
         guard vm.isMFiSignerReady else {
             throw RelocIntentError.mfiUnavailable
+        }
+        guard vm.isActivated else {
+            throw RelocIntentError.activationRequired
         }
         let auth = vm.locationAuthorizationStatus
         if auth == .denied || auth == .restricted {
@@ -386,6 +395,9 @@ public struct StartCoordinateIntent: AppIntent {
         let vm = RelocViewModel.shared
         guard vm.isMFiSignerReady else {
             throw RelocIntentError.mfiUnavailable
+        }
+        guard vm.isActivated else {
+            throw RelocIntentError.activationRequired
         }
         let auth = vm.locationAuthorizationStatus
         if auth == .denied || auth == .restricted {

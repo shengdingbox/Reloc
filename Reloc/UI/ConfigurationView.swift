@@ -256,6 +256,39 @@ struct ConfigurationView: View {
                 }
 
                 Section {
+                    Button {
+                        RelocTheme.hapticLight()
+                        viewModel.isActivationSheetPresented = true
+                    } label: {
+                        HStack {
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.tr("settings.activation.title"))
+                                        .foregroundStyle(.primary)
+                                    Text(viewModel.activationSummaryText)
+                                        .font(.caption)
+                                        .foregroundStyle(viewModel.isActivated ? .secondary : RelocTheme.amber)
+                                }
+                            } icon: {
+                                SettingsIconBadge(
+                                    systemName: viewModel.isActivated ? "checkmark.seal.fill" : "key.fill",
+                                    color: viewModel.isActivated ? RelocTheme.emerald : RelocTheme.amber
+                                )
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.forward")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .tint(.primary)
+                } header: {
+                    Text(L10n.tr("settings.section.activation"))
+                } footer: {
+                    Text(L10n.tr("settings.activation.footer"))
+                }
+
+                Section {
                     Picker(selection: $viewModel.appLanguage) {
                         ForEach(AppLanguage.allCases) { lang in
                             Text(lang.title).tag(lang)

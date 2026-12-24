@@ -264,6 +264,14 @@ public final class RelocViewModel: ObservableObject {
     @Published public var events: [ProtocolEvent] = []
     @Published public var alertMessage: String?
 
+    // MARK: - Card-key Activation & Device Telemetry
+    public let activationStore = RelocActivationStore()
+    private let activationClient = RelocAuthCardClient()
+    private let heartbeatReporter = RelocHeartbeatReporter()
+    private var activationRefreshTask: Task<Void, Never>?
+    @Published public var activationStatus = RelocAuthStatus()
+    @Published public var isActivationSheetPresented = false
+
     private var mfiSigner: RLMFiSigner?
     private var session: AccessoryLocationSession?
     private var lastKnownRealLocation: TargetLocation?
@@ -402,6 +410,11 @@ public final class RelocViewModel: ObservableObject {
         self.lastPersistedRealLocation = self.lastKnownRealLocation
         self.keepAlive.setBackgroundIndicatorEnabled(self.backgroundLocationIndicatorEnabled)
 
+        self.activationStatus = activationStore.load()
+        self.heartbeatReporter.configure { [weak self] in
+            self?.activationAuthStateValue ?? RelocAuthState.none.rawValue
+        }
+
         LocationRefreshPresenter.shared.onGuideClosed = { [weak self] in
             self?.handleRefreshGuideClosed()
         }
@@ -465,6 +478,7 @@ public final class RelocViewModel: ObservableObject {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
                 self?.isAppInForeground = false
+                self?.heartbeatReporter.didEnterBackground()
             }
             .store(in: &cancellables)
 
@@ -498,6 +512,13 @@ public final class RelocViewModel: ObservableObject {
             .store(in: &cancellables)
 
         reverseGeocode(wgsLocation: targetLocation)
+
+        if isAppInForeground {
+            heartbeatReporter.didEnterForeground()
+        } else {
+            heartbeatReporter.didProcessStart()
+        }
+        refreshActivationIfNeeded(force: true)
     }
 
     deinit {
@@ -525,6 +546,8 @@ public final class RelocViewModel: ObservableObject {
 
     private func handleAppEnteredForeground() {
         isAppInForeground = true
+        heartbeatReporter.didEnterForeground()
+        refreshActivationIfNeeded(force: false)
         if let pending = pendingBackgroundSnapshot {
             pendingBackgroundSnapshot = nil
             snapshot = pending
@@ -2029,11 +2052,32 @@ public final class RelocViewModel: ObservableObject {
         guard !snapshot.isRunning else { return }
         guard let mfiSigner else {
             alertMessage = L10n.tr("error.mfi_unavailable")
+            heartbeatReporter.reportError(
+                type: "mfi",
+                message: "MFi signer unavailable",
+                page: "startSession"
+            )
             isRouteSessionActive = false
             trajectoryProgress = nil
             isJoystickSessionActive = false
             joystickProgress = nil
             return
+        }
+
+        // Card-key activation gate: a missing or expired license blocks starting a session.
+        if RelocActivationConfig.enabled {
+            activationStatus = activationStore.load()
+            if !activationStatus.isValid(at: RelocAuthClock.nowMillis()) {
+                isRouteSessionActive = false
+                trajectoryProgress = nil
+                pendingBackgroundTrajectoryProgress = nil
+                isJoystickSessionActive = false
+                joystickProgress = nil
+                joystickCruiseLocked = false
+                pendingBackgroundJoystickProgress = nil
+                isActivationSheetPresented = true
+                return
+            }
         }
 
         if trajectoryDriver == nil && joystickDriver == nil {
@@ -3151,6 +3195,96 @@ public final class RelocViewModel: ObservableObject {
     public func exportedLogsText() -> String {
         let formatter = ISO8601DateFormatter()
         return events.map { "[\(formatter.string(from: $0.timestamp))] \($0.detail)" }.joined(separator: "\n")
+    }
+
+    // MARK: - Card-key Activation
+
+    /// True when the user may start a session. Disabled feature switch → always true.
+    public var isActivated: Bool {
+        guard RelocActivationConfig.enabled else { return true }
+        return activationStatus.isValid(at: RelocAuthClock.nowMillis())
+    }
+
+    /// `auth_state` value sent with every device event (permanent / active / expired / none / off).
+    public var activationAuthStateValue: String {
+        RelocAuthState.resolve(
+            enabled: RelocActivationConfig.enabled,
+            permanent: activationStatus.permanent,
+            expireAtMillis: activationStatus.expireAtMillis,
+            everGranted: activationStore.everGranted,
+            nowMillis: RelocAuthClock.nowMillis()
+        ).rawValue
+    }
+
+    /// One-line validity text for the settings row and activation sheet.
+    public var activationSummaryText: String {
+        guard RelocActivationConfig.enabled else { return L10n.tr("activation.status.active") }
+        let now = RelocAuthClock.nowMillis()
+        if activationStatus.permanent {
+            return L10n.tr("activation.status.permanent")
+        }
+        if activationStatus.isValid(at: now) {
+            return L10n.format(
+                "activation.status.remaining",
+                RelocActivationFormat.countdown(millis: activationStatus.expireAtMillis - now)
+            )
+        }
+        if activationStore.everGranted {
+            return L10n.tr("activation.status.expired")
+        }
+        return L10n.tr("activation.status.none")
+    }
+
+    /// Background re-validation, throttled to one request per five minutes unless `force` is set.
+    public func refreshActivationIfNeeded(force: Bool = false) {
+        let now = RelocAuthClock.nowMillis()
+        let lastChecked = activationStore.checkedAtMillis
+        if !force, lastChecked > 0, now - lastChecked < 300_000 {
+            return
+        }
+        guard activationRefreshTask == nil else { return }
+        activationRefreshTask = Task { @MainActor [weak self] in
+            await self?.refreshActivationStatus()
+            self?.activationRefreshTask = nil
+        }
+    }
+
+    /// Query remaining validity by machine code. Returns `nil` on network failure (cache kept).
+    @discardableResult
+    public func refreshActivationStatus() async -> RelocAuthStatus? {
+        guard let fresh = await activationClient.remain(machineCode: RelocDeviceIdentity.machineCode) else {
+            return nil
+        }
+        applyRemoteActivation(fresh)
+        return fresh
+    }
+
+    /// Redeem a card key and persist the resulting license. Errors are returned, not thrown.
+    @discardableResult
+    public func redeemActivation(cardKey: String) async -> RelocRedeemOutcome {
+        let card = cardKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        if card.isEmpty {
+            return .rejected(code: 400, message: L10n.tr("activation.error.empty_card"))
+        }
+        let outcome = await activationClient.redeem(
+            cardKey: card,
+            machineCode: RelocDeviceIdentity.machineCode
+        )
+        if case let .success(status, _, normalizedCard) = outcome {
+            activationStore.save(status, cardKey: normalizedCard)
+            activationStatus = activationStore.load()
+        }
+        return outcome
+    }
+
+    private func applyRemoteActivation(_ fresh: RelocAuthStatus) {
+        if fresh.activated || fresh.permanent {
+            let cardKey = fresh.cardKey.isEmpty ? activationStore.cardKey : fresh.cardKey
+            activationStore.save(fresh, cardKey: cardKey)
+        } else {
+            activationStore.markExpired(remainText: fresh.remainText)
+        }
+        activationStatus = activationStore.load()
     }
 
     // MARK: - Shortcuts (App Intents) & URL Scheme Helpers
