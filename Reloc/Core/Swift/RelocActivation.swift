@@ -58,7 +58,7 @@ public enum RelocDeviceIdentity {
         lock.lock()
         defer { lock.unlock() }
         if let cachedDeviceKey { return cachedDeviceKey }
-        let seed = deviceSeed()
+        let seed = deviceSeed
         let digest = SHA256.hash(data: Data("reloc-device:\(seed)".utf8))
         let hex = digest.prefix(8).map { String(format: "%02x", $0) }.joined()
         cachedDeviceKey = hex
