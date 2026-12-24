@@ -76,6 +76,13 @@ public enum RelocDeviceInfo {
 
 // MARK: - Client
 
+/// App identifier reported as `app_code` on every event so the shared `/api/app/event`
+/// endpoint (also used by `hongguotv`) can tell Reloc's devices / errors apart.
+/// Server lowercases the value and files missing / malformed values under `uncategorized`.
+public enum RelocDeviceEventConfig {
+    public static let appCode = "reloc"
+}
+
 /// Event / heartbeat client for `POST {endpoint}/api/app/event`.
 ///
 /// Success is any 2xx (the body is not parsed for success), matching the server contract:
@@ -135,6 +142,7 @@ public final class RelocDeviceEventClient {
             : RelocAuthState.none.rawValue
         var body: [String: Any] = [
             "install_id": profile.installID,
+            "app_code": RelocDeviceEventConfig.appCode,
             "event": event.rawValue,
             "version_name": RelocDeviceInfo.appVersionName,
             "version_code": RelocDeviceInfo.appVersionCode,
