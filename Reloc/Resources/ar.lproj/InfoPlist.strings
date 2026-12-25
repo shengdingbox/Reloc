@@ -1,2 +1,2 @@
-"NSLocationWhenInUseUsageDescription" = "يُستخدم أثناء حقن الموقع للحفاظ على تشغيل Reloc في الخلفية وتفعيل اشتراك خدمات الموقع من النظام.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "يُستخدم أثناء حقن الموقع للحفاظ على نشاط Reloc في الخلفية ومنع تعليق النظام من إسقاط الموقع المحاكى.";
+"NSLocationWhenInUseUsageDescription" = "يُستخدم أثناء حقن الموقع للحفاظ على تشغيل 途点 في الخلفية وتفعيل اشتراك خدمات الموقع من النظام.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يُستخدم أثناء حقن الموقع للحفاظ على نشاط 途点 في الخلفية ومنع تعليق النظام من إسقاط الموقع المحاكى.";

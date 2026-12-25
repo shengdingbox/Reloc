@@ -53,7 +53,7 @@
 "settings.background_mode.always" = "الموقع الأصلي النشط (بدون صوت)";
 "settings.background_mode.upgrade_hint" = "اضبط صلاحية الموقع على \"دائمًا\" لأفضل استقرار طويل الأمد";
 "settings.background_mode.action" = "الإعدادات";
-"settings.background_mode.footer" = "يعمل على وضع الموقع الخلفي الأصلي لنظام iOS دون أي تشغيل صامت للصوت أو تعارضات في جلسات الصوت. للجلسات الممتدة بشاشة مقفلة، اضبط صلاحية موقع Reloc على \"دائمًا\" في إعدادات iOS.";
+"settings.background_mode.footer" = "يعمل على وضع الموقع الخلفي الأصلي لنظام iOS دون أي تشغيل صامت للصوت أو تعارضات في جلسات الصوت. للجلسات الممتدة بشاشة مقفلة، اضبط صلاحية موقع 途点 على \"دائمًا\" في إعدادات iOS.";
 "settings.section.appearance" = "الخريطة والمظهر";
 "settings.appearance" = "المظهر";
 "settings.language" = "اللغة";
@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "فتح اختصارات Apple";
 "settings.shortcuts.copy_prefs_title" = "نسخ الرابط المعمّق لخدمات الموقع";
 "settings.shortcuts.copied" = "تم النسخ";
-"settings.shortcuts.footer" = "ابحث عن Reloc في تطبيق الاختصارات لإضافة هذين الإجراءين. لاستخدام إجراء فتح الرابط الخاص بالاختصارات بدلاً من ذلك، مرّر prefs:root=Privacy&path=LOCATION بعد بدء الموقع الافتراضي.";
+"settings.shortcuts.footer" = "ابحث عن 途点 في تطبيق الاختصارات لإضافة هذين الإجراءين. لاستخدام إجراء فتح الرابط الخاص بالاختصارات بدلاً من ذلك، مرّر prefs:root=Privacy&path=LOCATION بعد بدء الموقع الافتراضي.";
 
 /* Map Picker */
 "map.search.placeholder" = "ابحث عن مكان أو خط العرض، خط الطول";
@@ -238,7 +238,7 @@
 "backup.action.import" = "استيراد نسخة احتياطية (JSON)";
 "backup.action.import_any" = "استيراد نسخة احتياطية أو GPX";
 "backup.export.summary" = "%d أماكن · %d مسارات";
-"backup.import.subtitle" = "يدعم نسخ Reloc الاحتياطية JSON وملفات GPX";
+"backup.import.subtitle" = "يدعم نسخ 途点 الاحتياطية JSON وملفات GPX";
 "backup.import.success" = "اكتمل الاستيراد: أُضيف %d مكان و%d مسار.";
 "backup.import.success_with_updates" = "اكتمل الاستيراد: أُضيف %d مكان و%d مسار (%d محدّث).";
 "backup.error.unreadable" = "تعذّر قراءة ملف النسخة الاحتياطية المحدد.";
@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "انقر على \"مراقبة\" أعلاه لفحص علامات sourceInformation في iOS بشكل فوري.";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · تحديث الموقع";
+"pip.header" = "途点 · تحديث الموقع";
 "pip.step_badge" = "الخطوة %d/3 · مباشر";
 "pip.preparing.headline" = "جارٍ تحضير تحديث الموقع…";
 "pip.preparing.subtitle" = "اتبع الدليل العائم لتبديل خدمات الموقع";
@@ -301,7 +301,7 @@
 "pip.step2.restore.headline" = "② جارٍ مسح ذاكرة الإكسسوار المؤقتة";
 "pip.step2.subtitle" = "أبقِ خدمات الموقع مُوقفة حتى ينتهي المؤقت";
 "pip.step3.enable.headline" = "③ شغّل خدمات الموقع";
-"pip.step3.enable.subtitle" = "سيقفل Reloc GPS الإكسسوار تلقائيًا";
+"pip.step3.enable.subtitle" = "سيقفل 途点 GPS الإكسسوار تلقائيًا";
 "pip.step3.restore.subtitle" = "سيعود iOS إلى GPS الحقيقي فورًا";
 "pip.step3.reopened.headline" = "③ أُعيد تفعيل خدمات الموقع";
 "pip.step3.reopened.subtitle" = "جارٍ قفل GPS الإكسسوار، انتظر من 1 إلى 2 ثانية…";
@@ -331,7 +331,7 @@
 "error.virtual.no_detection" = "لم تُعِد نقطة النهاية الافتراضية استجابة اكتشاف iAP2.";
 
 /* App Intents & Shortcuts */
-"intent.error.permission_denied" = "لا يملك Reloc صلاحية الموقع. افتح Reloc واضبط الوصول إلى الموقع على \"دائمًا\" في إعدادات iOS.";
+"intent.error.permission_denied" = "لا يملك 途点 صلاحية الموقع. افتح 途点 واضبط الوصول إلى الموقع على \"دائمًا\" في إعدادات iOS.";
 "intent.entity.favorite" = "مكان محفوظ";
 "intent.param.favorite" = "مكان محفوظ";
 "intent.param.auto_jump_settings" = "الانتقال التلقائي إلى خدمات الموقع";
@@ -429,7 +429,7 @@
 
 /* Extended App Intents */
 "intent.error.invalid_coordinate" = "إحداثيات غير صالحة. يجب أن يكون خط العرض بين -90 و90 وخط الطول بين -180 و180.";
-"intent.error.route_not_found" = "لم يُعثر على المسار المحفوظ. يرجى حفظ مسار في Reloc أولاً.";
+"intent.error.route_not_found" = "لم يُعثر على المسار المحفوظ. يرجى حفظ مسار في 途点 أولاً.";
 "intent.entity.route" = "مسار محفوظ";
 "intent.param.route" = "مسار محفوظ";
 "intent.param.show_refresh_guide" = "إظهار دليل تحديث PiP";
@@ -480,6 +480,6 @@
 "activation.error.rejected_generic" = "فشل الاستبدال (%d)";
 "activation.error.no_data" = "لم يُرجِع الخادم أي معلومات ترخيص";
 "activation.footer" = "مفتاح البطاقة صالح لأي جهاز ويُربط بهذا الجهاز عند الاستبدال. استعلام المدة المتبقية للقراءة فقط ويمكن تحديثه في أي وقت.";
-"intent.error.activation_required" = "يرجى تنشيط مفتاح بطاقة في Reloc قبل بدء حقن الموقع.";
+"intent.error.activation_required" = "يرجى تنشيط مفتاح بطاقة في 途点 قبل بدء حقن الموقع.";
 "activation.machine_code" = "رمز الجهاز";
 "activation.machine_code.footer" = "تُربط التراخيص برمز الجهاز هذا. إذا استبدلت مفتاح بطاقة بالفعل لكن التطبيق يعرض غير مُنشَّط، فأرسل هذا الرمز إلى الدعم.";

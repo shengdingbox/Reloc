@@ -236,7 +236,7 @@ public enum GPXCodec {
         speedMetersPerSecond: Double = 3.0,
         startDate: Date = Date()
     ) -> Data {
-        let safeName = cleanName(name) ?? "Reloc Route"
+        let safeName = cleanName(name) ?? "途点 Route"
         isoFormatterLock.lock()
         defer { isoFormatterLock.unlock() }
         let iso = sharedISOFormatter
@@ -244,7 +244,7 @@ public enum GPXCodec {
         var lines: [String] = []
         lines.reserveCapacity(points.count + waypoints.count + 16)
         lines.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
-        lines.append("<gpx version=\"1.1\" creator=\"Reloc\" xmlns=\"http://www.topografix.com/GPX/1/1\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd\">")
+        lines.append("<gpx version=\"1.1\" creator=\"途点\" xmlns=\"http://www.topografix.com/GPX/1/1\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd\">")
         lines.append("  <metadata>")
         lines.append("    <name>\(escapeXML(safeName))</name>")
         lines.append("    <time>\(iso.string(from: startDate))</time>")
@@ -293,7 +293,7 @@ public enum GPXCodec {
         date: Date = Date()
     ) -> Data {
         let wp = RouteWaypoint(
-            name: cleanName(name) ?? "Reloc Pin",
+            name: cleanName(name) ?? "途点 Pin",
             latitude: location.latitude,
             longitude: location.longitude,
             altitude: location.altitude
@@ -339,7 +339,7 @@ public enum GPXCodec {
         let replaced = trimmed.components(separatedBy: illegal).joined(separator: "_")
         let collapsed = replaced.replacingOccurrences(of: " ", with: "_")
         let limited = String(collapsed.prefix(48))
-        return limited.isEmpty ? "Reloc_Route" : limited
+        return limited.isEmpty ? "途点_Route" : limited
     }
 
     private static func simplifyDouglasPeucker(

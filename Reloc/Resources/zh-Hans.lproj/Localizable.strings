@@ -53,7 +53,7 @@
 "settings.background_mode.always" = "原生定位保活已就绪（无音频占用）";
 "settings.background_mode.upgrade_hint" = "建议将定位权限设为「始终」以提升锁屏长时稳定性";
 "settings.background_mode.action" = "去设置";
-"settings.background_mode.footer" = "已移除常驻静默音频保活，全程仅使用系统原生定位后台模式运行，零音频冲突、更低功耗；长时间锁屏挂机建议在系统设置中将 Reloc 定位权限设为「始终」。";
+"settings.background_mode.footer" = "已移除常驻静默音频保活，全程仅使用系统原生定位后台模式运行，零音频冲突、更低功耗；长时间锁屏挂机建议在系统设置中将 途点 定位权限设为「始终」。";
 "settings.section.appearance" = "地图与外观";
 "settings.appearance" = "外观主题";
 "settings.language" = "应用语言";
@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "打开 Apple「快捷指令」";
 "settings.shortcuts.copy_prefs_title" = "复制系统定位页直达链接";
 "settings.shortcuts.copied" = "已复制";
-"settings.shortcuts.footer" = "在「快捷指令」App 搜索 Reloc 即可添加以上两个指令；若需在快捷指令里自行拼接跳转，可在「开始虚拟定位」后接「打开 URL」并传入 prefs:root=Privacy&path=LOCATION。";
+"settings.shortcuts.footer" = "在「快捷指令」App 搜索 途点 即可添加以上两个指令；若需在快捷指令里自行拼接跳转，可在「开始虚拟定位」后接「打开 URL」并传入 prefs:root=Privacy&path=LOCATION。";
 
 /* Map Picker */
 "map.search.placeholder" = "搜索地点或输入 纬度, 经度";
@@ -238,7 +238,7 @@
 "backup.action.import" = "导入备份（JSON）";
 "backup.action.import_any" = "导入备份或 GPX 文件";
 "backup.export.summary" = "%d 个收藏 · %d 条路线";
-"backup.import.subtitle" = "支持 Reloc JSON 备份与标准 GPX 轨迹";
+"backup.import.subtitle" = "支持 途点 JSON 备份与标准 GPX 轨迹";
 "backup.import.success" = "导入完成：新增 %d 个收藏地点、%d 条路线。";
 "backup.import.success_with_updates" = "导入完成：新增 %d 个收藏地点、%d 条路线（更新 %d 项）。";
 "backup.error.unreadable" = "无法读取所选备份文件。";
@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "点击右上角「开始实测」，即可实时查看 iOS sourceInformation 中的软件模拟与外设定位标记。";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · 一键触发定位";
+"pip.header" = "途点 · 一键触发定位";
 "pip.step_badge" = "步骤 %d/3 · 实时监测";
 "pip.preparing.headline" = "准备刷新定位服务…";
 "pip.preparing.subtitle" = "请按浮窗指引关闭再开启定位服务";
@@ -301,7 +301,7 @@
 "pip.step2.restore.headline" = "② 正在清空外设残留缓存";
 "pip.step2.subtitle" = "请保持「定位服务」关闭，等待倒计时结束";
 "pip.step3.enable.headline" = "③ 请重新打开「定位服务」";
-"pip.step3.enable.subtitle" = "打开开关后 Reloc 将自动 100% 锁定外设 GPS";
+"pip.step3.enable.subtitle" = "打开开关后 途点 将自动 100% 锁定外设 GPS";
 "pip.step3.restore.subtitle" = "打开开关后将立即切回本机真实 GPS";
 "pip.step3.reopened.headline" = "③ 系统已重新打开定位服务";
 "pip.step3.reopened.subtitle" = "正在极速锁定外设 GPS，请稍候 1–2 秒…";
@@ -331,7 +331,7 @@
 "error.virtual.no_detection" = "虚拟端点未返回 iAP2 检测响应。";
 
 /* App Intents & Shortcuts */
-"intent.error.permission_denied" = "Reloc 未获得系统定位权限，请先打开 Reloc 并在系统设置中设为「始终」允许。";
+"intent.error.permission_denied" = "途点 未获得系统定位权限，请先打开 途点 并在系统设置中设为「始终」允许。";
 "intent.entity.favorite" = "收藏地点";
 "intent.param.favorite" = "收藏地点";
 "intent.param.auto_jump_settings" = "自动跳转系统定位页";
@@ -429,7 +429,7 @@
 
 /* 扩展快捷指令 */
 "intent.error.invalid_coordinate" = "坐标无效：纬度需在 -90~90，经度需在 -180~180 之间。";
-"intent.error.route_not_found" = "未找到对应的收藏路线，请先在 Reloc 中保存路线。";
+"intent.error.route_not_found" = "未找到对应的收藏路线，请先在 途点 中保存路线。";
 "intent.entity.route" = "收藏路线";
 "intent.param.route" = "收藏路线";
 "intent.param.show_refresh_guide" = "显示画中画刷新浮窗";
@@ -480,6 +480,6 @@
 "activation.error.rejected_generic" = "兑换失败（%d）";
 "activation.error.no_data" = "服务器没有返回授权信息";
 "activation.footer" = "卡密为通用卡，兑换后绑定本机；有效期查询为只读操作，可随时刷新。";
-"intent.error.activation_required" = "请先在 Reloc 中激活卡密后再开启定位。";
+"intent.error.activation_required" = "请先在 途点 中激活卡密后再开启定位。";
 "activation.machine_code" = "设备机器码";
 "activation.machine_code.footer" = "授权按此机器码绑定。如果已经兑换过卡密但显示未激活，请把这段机器码发给客服核对。";

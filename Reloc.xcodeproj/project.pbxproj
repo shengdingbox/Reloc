@@ -472,7 +472,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.reloc.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tudian.ios;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Reloc/Core/ObjC/Reloc-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -490,7 +490,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = dev.reloc.ios;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.tudian.ios;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Reloc/Core/ObjC/Reloc-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";

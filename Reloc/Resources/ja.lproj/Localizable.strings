@@ -53,7 +53,7 @@
 "settings.background_mode.always" = "ネイティブ位置情報キープアライブ（音声なし）";
 "settings.background_mode.upgrade_hint" = "長時間安定動作のため、位置情報権限を「常に」に設定してください";
 "settings.background_mode.action" = "設定";
-"settings.background_mode.footer" = "無音再生やオーディオセッションの競合を一切発生させず、iOS標準のバックグラウンド位置情報モードのみで動作します。画面ロック状態で数時間以上継続する場合は、iOSの「設定」でRelocの位置情報権限を「常に」にしてください。";
+"settings.background_mode.footer" = "無音再生やオーディオセッションの競合を一切発生させず、iOS標準のバックグラウンド位置情報モードのみで動作します。画面ロック状態で数時間以上継続する場合は、iOSの「設定」で途点の位置情報権限を「常に」にしてください。";
 "settings.section.appearance" = "マップと外観";
 "settings.appearance" = "外観";
 "settings.language" = "言語";
@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "Apple「ショートカット」を開く";
 "settings.shortcuts.copy_prefs_title" = "位置情報サービスのリンクをコピー";
 "settings.shortcuts.copied" = "コピー済み";
-"settings.shortcuts.footer" = "「ショートカット」アプリでRelocを検索すると、これら2つのアクションを追加できます。「ショートカット」標準の「URLを開く」アクションを続けて使う場合は、「仮想位置情報を開始」の後に prefs:root=Privacy&path=LOCATION を渡してください。";
+"settings.shortcuts.footer" = "「ショートカット」アプリで途点を検索すると、これら2つのアクションを追加できます。「ショートカット」標準の「URLを開く」アクションを続けて使う場合は、「仮想位置情報を開始」の後に prefs:root=Privacy&path=LOCATION を渡してください。";
 
 /* Map Picker */
 "map.search.placeholder" = "場所を検索 または 緯度, 経度";
@@ -238,7 +238,7 @@
 "backup.action.import" = "バックアップを読み込む（JSON）";
 "backup.action.import_any" = "バックアップ／GPXを読み込む";
 "backup.export.summary" = "場所 %d件 · ルート %d件";
-"backup.import.subtitle" = "Reloc JSONバックアップ・GPXファイル対応";
+"backup.import.subtitle" = "途点 JSONバックアップ・GPXファイル対応";
 "backup.import.success" = "読み込み完了：場所 %d件、ルート %d件を追加しました。";
 "backup.import.success_with_updates" = "読み込み完了：場所 %d件、ルート %d件を追加（%d件を更新）しました。";
 "backup.error.unreadable" = "選択したバックアップファイルを読み込めませんでした。";
@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "上の「計測開始」をタップすると、iOSのsourceInformationフラグをリアルタイムで確認できます。";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · 位置情報更新";
+"pip.header" = "途点 · 位置情報更新";
 "pip.step_badge" = "手順 %d/3 · 監視中";
 "pip.preparing.headline" = "位置情報の更新を準備中…";
 "pip.preparing.subtitle" = "ガイドに沿って位置情報サービスを切り替えてください";
@@ -301,7 +301,7 @@
 "pip.step2.restore.headline" = "② アクセサリキャッシュを消去中";
 "pip.step2.subtitle" = "タイマー終了まで位置情報サービスはオフのまま待機";
 "pip.step3.enable.headline" = "③ 位置情報サービスをオン";
-"pip.step3.enable.subtitle" = "オンにするとRelocがアクセサリGPSを自動ロックします";
+"pip.step3.enable.subtitle" = "オンにすると途点がアクセサリGPSを自動ロックします";
 "pip.step3.restore.subtitle" = "オンにするとiOSが本来のGPSへ即座に復帰します";
 "pip.step3.reopened.headline" = "③ 位置情報サービスを再開";
 "pip.step3.reopened.subtitle" = "アクセサリGPSをロック中、1〜2秒お待ちください…";
@@ -331,7 +331,7 @@
 "error.virtual.no_detection" = "仮想エンドポイントからiAP2検出応答が返されませんでした。";
 
 /* App Intents & Shortcuts */
-"intent.error.permission_denied" = "Relocに位置情報の権限がありません。Relocを開き、iOSの「設定」で位置情報へのアクセスを「常に」に設定してください。";
+"intent.error.permission_denied" = "途点に位置情報の権限がありません。途点を開き、iOSの「設定」で位置情報へのアクセスを「常に」に設定してください。";
 "intent.entity.favorite" = "保存済みの場所";
 "intent.param.favorite" = "保存済みの場所";
 "intent.param.auto_jump_settings" = "位置情報サービスを自動で開く";
@@ -429,7 +429,7 @@
 
 /* 拡張ショートカット */
 "intent.error.invalid_coordinate" = "座標が無効です。緯度は -90〜90、経度は -180〜180 の範囲で入力してください。";
-"intent.error.route_not_found" = "保存済みルートが見つかりません。先に Reloc でルートを保存してください。";
+"intent.error.route_not_found" = "保存済みルートが見つかりません。先に 途点 でルートを保存してください。";
 "intent.entity.route" = "保存済みルート";
 "intent.param.route" = "保存済みルート";
 "intent.param.show_refresh_guide" = "PiP リフレッシュ案内を表示";
@@ -480,6 +480,6 @@
 "activation.error.rejected_generic" = "引き換えに失敗しました（%d）";
 "activation.error.no_data" = "サーバーがライセンス情報を返しませんでした";
 "activation.footer" = "カードキーは共通で、引き換えるとこのデバイスに紐付けられます。残り時間の照会は読み取り専用で、いつでも更新できます。";
-"intent.error.activation_required" = "Reloc でカードキーを認証してから位置情報の開始を行ってください。";
+"intent.error.activation_required" = "途点 でカードキーを認証してから位置情報の開始を行ってください。";
 "activation.machine_code" = "デバイスマシンコード";
 "activation.machine_code.footer" = "ライセンスはこのマシンコードに紐付けられます。カードキーを引き換え済みなのに未認証と表示される場合は、このコードをサポートまでお送りください。";

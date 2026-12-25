@@ -1279,7 +1279,7 @@ public final class RelocViewModel: ObservableObject {
     /// Exports the currently inspected fixed pin as a GPX 1.1 waypoint file.
     public func exportCurrentPinToGPX() -> URL? {
         let loc = inspectedLocation
-        let name = selectedPlaceName.isEmpty ? "Reloc_Pin" : selectedPlaceName
+        let name = selectedPlaceName.isEmpty ? "途点_Pin" : selectedPlaceName
         let data = GPXCodec.exportWaypoint(name: name, location: loc)
         do {
             return try GPXCodec.writeTemporaryFile(name: name, data: data)
@@ -1666,7 +1666,7 @@ public final class RelocViewModel: ObservableObject {
         }
         var req = URLRequest(url: url)
         req.timeoutInterval = 3.0
-        req.setValue("Reloc/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Tudian/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
 
         do {
             let (data, response) = try await URLSession.shared.data(for: req)
@@ -1691,7 +1691,7 @@ public final class RelocViewModel: ObservableObject {
         }
         var req = URLRequest(url: url)
         req.timeoutInterval = 3.0
-        req.setValue("Reloc/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Tudian/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
 
         do {
             let (data, response) = try await URLSession.shared.data(for: req)
@@ -1826,7 +1826,7 @@ public final class RelocViewModel: ObservableObject {
         }
         var req = URLRequest(url: url)
         req.timeoutInterval = 3.0
-        req.setValue("Reloc/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Tudian/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
 
         do {
             let (data, response) = try await URLSession.shared.data(for: req)

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Reloc</string>
+	<string>途点</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -37,7 +37,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>途点</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -46,7 +46,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>dev.reloc.ios</string>
+			<string>dev.tudian.ios</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>reloc</string>
@@ -60,9 +60,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Used during location injection to keep Reloc active in the background and prevent system suspension from dropping the simulated location.</string>
+	<string>Used during location injection to keep 途点 active in the background and prevent system suspension from dropping the simulated location.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used during location injection to keep Reloc running in the background and trigger system Location Services subscription.</string>
+	<string>Used during location injection to keep 途点 running in the background and trigger system Location Services subscription.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

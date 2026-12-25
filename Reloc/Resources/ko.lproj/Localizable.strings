@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "Apple 단축어 열기";
 "settings.shortcuts.copy_prefs_title" = "위치 서비스 바로가기 URL 복사";
 "settings.shortcuts.copied" = "복사됨";
-"settings.shortcuts.footer" = "단축어 앱에서 Reloc을 검색하여 동작을 추가할 수 있습니다. 직접 URL 열기를 연결하려면 prefs:root=Privacy&path=LOCATION을 사용하세요.";
+"settings.shortcuts.footer" = "단축어 앱에서 途点을 검색하여 동작을 추가할 수 있습니다. 직접 URL 열기를 연결하려면 prefs:root=Privacy&path=LOCATION을 사용하세요.";
 
 /* 지도 선택 */
 "map.search.placeholder" = "장소 검색 또는 위도, 경도 입력";
@@ -238,7 +238,7 @@
 "backup.action.import" = "백업 가져오기 (JSON)";
 "backup.action.import_any" = "백업 또는 GPX 가져오기";
 "backup.export.summary" = "즐겨찾기 %d개 · 경로 %d개";
-"backup.import.subtitle" = "Reloc JSON 백업 및 표준 GPX 파일 지원";
+"backup.import.subtitle" = "途点 JSON 백업 및 표준 GPX 파일 지원";
 "backup.import.success" = "가져오기 완료: 즐겨찾기 %d개, 경로 %d개 추가됨.";
 "backup.import.success_with_updates" = "가져오기 완료: 즐겨찾기 %d개, 경로 %d개 추가됨 (%d개 업데이트됨).";
 "backup.error.unreadable" = "선택한 백업 파일을 읽을 수 없습니다.";
@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "오른쪽 상단의 '측정 시작'을 눌러 iOS sourceInformation 플래그를 실시간으로 확인하세요.";
 
 /* PiP 위치 새로고침 안내 */
-"pip.header" = "Reloc · 위치 새로고침";
+"pip.header" = "途点 · 위치 새로고침";
 "pip.step_badge" = "단계 %d/3 · 실시간";
 "pip.preparing.headline" = "위치 새로고침 준비 중…";
 "pip.preparing.subtitle" = "플로팅 안내에 따라 위치 서비스를 껐다 켜주세요";
@@ -301,7 +301,7 @@
 "pip.step2.restore.headline" = "② 외장 위치 캐시 초기화 중";
 "pip.step2.subtitle" = "카운트다운이 끝날 때까지 위치 서비스를 꺼두세요";
 "pip.step3.enable.headline" = "③ '위치 서비스' 다시 켜기";
-"pip.step3.enable.subtitle" = "켜면 Reloc이 외장 GPS를 자동으로 잠급니다";
+"pip.step3.enable.subtitle" = "켜면 途点이 외장 GPS를 자동으로 잠급니다";
 "pip.step3.restore.subtitle" = "켜면 기기의 실제 GPS로 즉시 전환됩니다";
 "pip.step3.reopened.headline" = "③ 위치 서비스가 다시 켜짐";
 "pip.step3.reopened.subtitle" = "외장 GPS 잠금 중, 1~2초 기다려 주세요…";
@@ -331,7 +331,7 @@
 "error.virtual.no_detection" = "가상 엔드포인트가 iAP2 감지 응답을 반환하지 않았습니다.";
 
 /* App Intents 및 단축어 */
-"intent.error.permission_denied" = "Reloc에 위치 권한이 없습니다. 설정에서 위치 접근을 '항상'으로 허용해 주세요.";
+"intent.error.permission_denied" = "途点에 위치 권한이 없습니다. 설정에서 위치 접근을 '항상'으로 허용해 주세요.";
 "intent.entity.favorite" = "저장된 장소";
 "intent.param.favorite" = "저장된 장소";
 "intent.param.auto_jump_settings" = "위치 서비스로 자동 이동";
@@ -429,7 +429,7 @@
 
 /* 확장 단축어 */
 "intent.error.invalid_coordinate" = "잘못된 좌표입니다. 위도는 -90~90, 경도는 -180~180 범위여야 합니다.";
-"intent.error.route_not_found" = "저장된 경로를 찾지 못했습니다. 먼저 Reloc에서 경로를 저장하세요.";
+"intent.error.route_not_found" = "저장된 경로를 찾지 못했습니다. 먼저 途点에서 경로를 저장하세요.";
 "intent.entity.route" = "저장된 경로";
 "intent.param.route" = "저장된 경로";
 "intent.param.show_refresh_guide" = "PiP 새로고침 안내 표시";
@@ -480,6 +480,6 @@
 "activation.error.rejected_generic" = "사용 실패 (%d)";
 "activation.error.no_data" = "서버가 라이선스 정보를 반환하지 않았습니다";
 "activation.footer" = "카드키는 공용이며 사용 시 이 기기에 바인딩됩니다. 남은 시간 조회는 읽기 전용이며 언제든 새로고침할 수 있습니다.";
-"intent.error.activation_required" = "Reloc에서 카드키를 활성화한 뒤 위치 주입을 시작하세요.";
+"intent.error.activation_required" = "途点에서 카드키를 활성화한 뒤 위치 주입을 시작하세요.";
 "activation.machine_code" = "기기 머신 코드";
 "activation.machine_code.footer" = "라이선스는 이 머신 코드에 바인딩됩니다. 카드키를 이미 사용했는데 미활성화로 표시되면 이 코드를 고객 지원에 보내 주세요.";

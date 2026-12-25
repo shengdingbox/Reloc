@@ -33,7 +33,7 @@ public enum RelocAuthClock {
 ///   as `deviceKey`, so one identifier maps both the license subject and the online data.
 public enum RelocDeviceIdentity {
     private static let installDefaultsKey = "reloc.install.id"
-    private static let keychainService = "dev.reloc.ios.device-identity"
+    private static let keychainService = "dev.tudian.ios.device-identity"
     private static let keychainAccount = "device-seed"
 
     private static let lock = NSLock()
