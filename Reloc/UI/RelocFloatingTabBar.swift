@@ -95,3 +95,19 @@ struct RelocFloatingTabBar: View {
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : [.isButton])
     }
 }
+
+extension View {
+    /// Inserts the floating capsule tab bar at the bottom of this tab's content **and**
+    /// reserves its height in the content's safe area, so bottom cards / lists stop above it.
+    ///
+    /// Must be applied on each tab root: `.safeAreaInset` on the enclosing `TabView` renders
+    /// the bar but does not inset the pages (the bottom location card stayed underneath).
+    func relocFloatingTabBar(selection: Binding<Int>) -> some View {
+        safeAreaInset(edge: .bottom, spacing: 0) {
+            RelocFloatingTabBar(selection: selection)
+                .frame(maxWidth: 520)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 6)
+        }
+    }
+}
